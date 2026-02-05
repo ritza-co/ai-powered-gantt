@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* FontAwesome is used for icons */
+@import "/fontawesome/css/fontawesome.css";
+@import "/fontawesome/css/solid.css";
+/* Structural CSS */
+@import "/gantt.css";
+/* Bryntum theme */
+@import "/stockholm-light.css";
+
+:root {
+    font-family: Poppins, "Open Sans", Helvetica, Arial, sans-serif; 
+}
+
+html, body {
+    margin  : 0;
+    padding : 0;
+    height  : 100%;
+}
+
+#container {
+    height : 100vh;
+}
+
