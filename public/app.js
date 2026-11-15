@@ -1,8 +1,9 @@
-import { Gantt, GanttAI, OpenAIPlugin } from './gantt.module.js';
+import { Gantt, AI } from '@bryntum/gantt-enterprise';
+import { OpenAIPlugin } from '@bryntum/core-enterprise';
 
 // Add "Auto read aloud responses" toggle to the AI settings panel
-const _onSettingsPanelCreation = GanttAI.prototype.onSettingsPanelCreation;
-GanttAI.prototype.onSettingsPanelCreation = function(config) {
+const _onSettingsPanelCreation = AI.prototype.onSettingsPanelCreation;
+AI.prototype.onSettingsPanelCreation = function(config) {
     return {
         ...(_onSettingsPanelCreation?.call(this, config) ?? {}),
         readAloud : {
@@ -12,7 +13,7 @@ GanttAI.prototype.onSettingsPanelCreation = function(config) {
             weight     : 450,
             toggleable : true,
             onAction   : ({ source }) => {
-                this.chatPanel.autoReadAloud = source.checked;
+                this.audioController.autoReadAloud = source.checked;
                 userSettings.autoReadAloud = source.checked;
                 localStorage.setItem(userSettingsKey, JSON.stringify(userSettings));
             }
@@ -94,10 +95,10 @@ const gantt = new Gantt({
                     showRecordButton : true,
                     showUndoButton   : true,
                     showRedoButton   : true,
-                    autoReadAloud    : userSettings.autoReadAloud !== false,
                     width            : '30em'
                 }
             },
+            autoReadAloud : userSettings.autoReadAloud !== false,
             listeners : {
                 // Use this event to save the user's AI settings
                 userSettingsUpdate({ changes }) {

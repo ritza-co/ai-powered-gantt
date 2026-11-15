@@ -17,8 +17,8 @@ const upload = multer({ storage : multer.memoryStorage() });
 
 const app = express();
 
-// Serve Bryntum Gantt files from node_modules
-app.use(express.static(path.join(__dirname, '../node_modules/@bryntum/gantt')));
+// Serve the Bryntum packages from node_modules
+app.use('/@bryntum', express.static(path.join(__dirname, '../node_modules/@bryntum')));
 
 // Serve static files from public directory
 app.use(express.static(path.join(__dirname, '../public')));

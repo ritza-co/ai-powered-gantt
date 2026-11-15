@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /* FontAwesome is used for icons */
-@import "/fontawesome/css/fontawesome.css";
-@import "/fontawesome/css/solid.css";
+@import "/@bryntum/core-enterprise/fontawesome/css/fontawesome.css";
+@import "/@bryntum/core-enterprise/fontawesome/css/solid.css";
 /* Structural CSS */
-@import "/gantt.css";
+@import "/@bryntum/gantt-enterprise/gantt.css";
 /* Bryntum theme */
-@import "/stockholm-light.css";
+@import "/@bryntum/gantt-enterprise/stockholm-light.css";
 
 :root {
     font-family: Poppins, "Open Sans", Helvetica, Arial, sans-serif; 
