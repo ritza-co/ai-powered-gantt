@@ -86,7 +86,7 @@ const gantt = new Gantt({
                 toolTip   : 'Bryntum Copilot',
                 appendTo  : 'container',
                 chatPanel : {
-                    drawer           : { autoCloseDelay : -1 },
+                    drawer           : { autoClose : false },
                     title            : 'Bryntum Copilot',
                     intro            : { html : 'Hey there, I am Alan - your AI Assistant' },
                     avatar           : 'resources/avatar.webp',
